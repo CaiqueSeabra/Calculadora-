@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro Calc - Carlos</title>
+    <style>
+        :root {
+            --bg-color: #8c926b; /* Verde "Game Boy" */
+            --body-color: #333;
+            --btn-color: #444;
+            --accent-color: #a31e1e;
+            --text-color: #1a1a1a;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        body {
+            background-color: #222;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* Container da Calculadora */
+        .calculator {
+            background-color: #777;
+            padding: 20px;
+            border-radius: 10px 10px 30px 10px;
+            box-shadow: 8px 8px 0px #444, inset -2px -2px 5px rgba(255,255,255,0.2);
+            width: 100%;
+            max-width: 320px;
+            border: 4px solid #555;
+        }
+
+        /* Visor */
+        #display {
+            background-color: var(--bg-color);
+            width: 100%;
+            height: 80px;
+            border: 5px solid #555;
+            margin-bottom: 20px;
+            text-align: right;
+            padding: 15px;
+            font-size: 2rem;
+            color: var(--text-color);
+            font-weight: bold;
+            overflow: hidden;
+            box-shadow: inset 4px 4px 10px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        /* Grade de Botões */
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        button {
+            height: 60px;
+            border: none;
+            background-color: var(--btn-color);
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #222;
+            transition: all 0.1s;
+        }
+
+        button:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #222;
+        }
+
+        .operator {
+            background-color: #555;
+        }
+
+        .clear {
+            background-color: var(--accent-color);
+            grid-column: span 2;
+        }
+
+        .equal {
+            background-color: #2e5e2e;
+            grid-column: span 2;
+        }
+
+        /* Estilo para mobile */
+        @media (max-width: 350px) {
+            .calculator {
+                margin: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <div id="display">0</div>
+    <div class="buttons">
+        <button class="clear" onclick="clearDisplay()">AC</button>
+        <button class="operator" onclick="appendChar('/')">/</button>
+        <button class="operator" onclick="appendChar('*')">×</button>
+        
+        <button onclick="appendChar('7')">7</button>
+        <button onclick="appendChar('8')">8</button>
+        <button onclick="appendChar('9')">9</button>
+        <button class="operator" onclick="appendChar('-')">-</button>
+        
+        <button onclick="appendChar('4')">4</button>
+        <button onclick="appendChar('5')">5</button>
+        <button onclick="appendChar('6')">6</button>
+        <button class="operator" onclick="appendChar('+')">+</button>
+        
+        <button onclick="appendChar('1')">1</button>
+        <button onclick="appendChar('2')">2</button>
+        <button onclick="appendChar('3')">3</button>
+        <button onclick="calculate()">=</button>
+        
+        <button onclick="appendChar('0')">0</button>
+        <button onclick="appendChar('.')">.</button>
+        <button class="equal" onclick="calculate()">TOTAL</button>
+    </div>
+</div>
+
+<script>
+    const display = document.getElementById('display');
+
+    function appendChar(char) {
+        if (display.innerText === '0' && char !== '.') {
+            display.innerText = char;
+        } else {
+            display.innerText += char;
+        }
+    }
+
+    function clearDisplay() {
+        display.innerText = '0';
+    }
+
+    function calculate() {
+        try {
+            // Avalia a expressão matemática de forma simples
+            display.innerText = eval(display.innerText.replace('×', '*'));
+        } catch (e) {
+            display.innerText = 'Error';
+            setTimeout(clearDisplay, 1500);
+        }
+    }
+</script>
+
+</body>
+</html>
